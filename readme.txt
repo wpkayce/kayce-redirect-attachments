@@ -1,55 +1,63 @@
-=== Kayce Redirect Attachment Pages ===
+=== Kayce Attachments & External Links ===
 Contributors: wpkayce
-Tags: attachments, media, redirect, seo
+Tags: attachments, media, redirect, external links, seo, usability
 Requires at least: 5.8
 Tested up to: 6.6
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Redirect attachment pages to their parent post (or the file URL if no public parent). Prevents thin content and improves UX/SEO.
+Redirect attachment pages to their parent post or file URL, and open external links in a new tab with safe rel attributes. Small, fast, and configurable.
 
 == Description ==
 
-WordPress creates "attachment pages" for media items. These pages are often thin content.  
-This plugin redirects attachment pages to the parent post (when public), or to the original file URL if there is no public parent.  
-If neither is available, we redirect to the site homepage.
+**Two tiny fixes in one plugin:**
 
-**No settings.** Clean and fast. Behavior can be changed via filters.
+1. **Attachment pages redirect**  
+   - If an attachment has a **public parent post**, redirect there.  
+   - Otherwise redirect to the **file URL**.  
+   - Customize default strategy (Parent/File) in Settings.
 
-**Filters:**
-* `kayce_attachment_redirect_target`: `'parent'` (default) or `'file'`
-* `kayce_attachment_redirect_status`: HTTP code (default `301`)
-* `kayce_attachment_redirect_fallback`: URL fallback (default `home_url('/')`)
+2. **External links handler**  
+   - Open **external links** in a **new tab** and add `rel` attributes (`nofollow noopener ugc` by default).  
+   - Internal links are untouched.  
+   - You can change target/rel in Settings.
+
+**Filters (developers):**
+- `kayce_attachment_redirect_target`: `'parent'|'file'`
+- `kayce_attachment_redirect_status`: HTTP code (default `301`)
+- `kayce_attachment_redirect_fallback`: string URL
+- `kayce_extlinks_target`: `'_blank'|'_self'`
+- `kayce_extlinks_rel`: string, e.g. `'nofollow noopener ugc'`
 
 == Installation ==
 
-1. Upload the `kayce-redirect-attachments` folder to `/wp-content/plugins/`.
-2. Activate the plugin through **Plugins → Installed Plugins**.
-3. Done. Visit any attachment page and you’ll be redirected.
+1. Upload the plugin folder to `/wp-content/plugins/` or install via Plugins → Add New.
+2. Activate the plugin.
+3. Go to **Settings → Kayce Basics** to configure.
 
-== Frequently
-= Can I redirect to the file URL instead of the parent by default? =
-Yes. Add this to your theme’s `functions.php` or a mu-plugin:
-add_filter( 'kayce_attachment_redirect_target', function( $strategy ) {
-return 'file';
-} );
+== Frequently Asked Questions ==
 
-= Can I use a 302 instead of 301? =
-add_filter( 'kayce_attachment_redirect_status', fn() => 302 );
+= Can I disable the external links feature? =
+Yes—uncheck the External links handler in **Settings → Kayce Basics**.
 
-= How do I set a custom fallback URL? =
-add_filter( 'kayce_attachment_redirect_fallback', function( $url ) {
-return home_url( '/media/' );
-} );
+= Will this change internal links? =
+No. Only links pointing to a different host are affected.
 
+= Can I use 302 instead of 301 for redirects? =
+Use the filter: add_filter( 'kayce_attachment_redirect_status', fn() => 302 );
 
 == Changelog ==
+= 1.1.0 =
+* Add external links handler and Settings page. Rename to “Kayce Attachments & External Links”.
+
+= 1.0.1 =
+* (Previous) Added settings to choose Parent or File for redirects.
+
 = 1.0.0 =
-* Initial release.
+* Initial release: redirect attachment pages.
 
 == Upgrade Notice ==
-= 1.0.0 =
-Initial release.
-
+= 1.1.0 =
+Adds external links handler and settings page.
