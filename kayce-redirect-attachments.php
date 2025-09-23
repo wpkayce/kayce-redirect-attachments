@@ -37,15 +37,6 @@ function kayce_basics_get_settings(): array
     return is_array($opts) ? array_merge($defaults, $opts) : $defaults;
 }
 
-/** Optional migration from older single-feature plugin option key */
-add_action('init', function () {
-    $new = get_option('kayce_basics_settings', null);
-    $old = get_option('kayce_ra_settings', null);
-    if (null === $new && is_array($old)) {
-        $map = ['target' => (in_array($old['target'] ?? 'parent', ['parent', 'file'], true) ? $old['target'] : 'parent')];
-        update_option('kayce_basics_settings', $map);
-    }
-}, 1);
 
 /** Includes */
 require_once __DIR__ . '/includes/settings.php';
